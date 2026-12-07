@@ -1,0 +1,6 @@
+# Minimal runtime dependencies for Sales Performance Dashboard Python cleaning pipeline
+pandas==3.1.1
+
+# Optional (needed only if executing .ipynb notebooks outside VS Code's built-in Python kernel):
+# ipykernel==7.4.0
+# jupyter==1.1.1

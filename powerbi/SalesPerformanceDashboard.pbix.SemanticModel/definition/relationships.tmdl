@@ -1,0 +1,10 @@
+relationship 7654dd6a-c5c6-4562-a14b-3b3aea15550c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: SALES_CLEAN.ORDER_DATE
+	toColumn: LocalDateTable_62bf9372-f510-4cd3-ac4a-25f401d36ab5.Date
+
+relationship 056d6218-7600-428f-8969-19d17185fa74
+	joinOnDateBehavior: datePartOnly
+	fromColumn: SALES_CLEAN.SHIP_DATE
+	toColumn: LocalDateTable_7e1ac547-6150-401b-9123-7c5775933b87.Date
+

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# Windows reserved-name file
+/NUL.log
+
+sql/sales_clean_load.log
+
+sql/tnsnames.ora

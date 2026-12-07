@@ -1,0 +1,271 @@
+table SALES_CLEAN
+	lineageTag: 461b93d5-36b7-4f58-a9a5-dea6e94f3d17
+
+	measure 'Total Sales' = SUM('SALES_CLEAN'[SALES])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 7e2a1c2c-490f-4480-a0e2-7c8af6711407
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Profit' = SUM('SALES_CLEAN'[PROFIT])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1fb80de1-56e8-417b-abf4-4a3bc6b818ba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Orders' = DISTINCTCOUNT('SALES_CLEAN'[ORDER_ID])
+		formatString: #,0
+		lineageTag: dac5f2a9-9608-454f-bd7e-cb01be802030
+
+	measure 'Total Customers' = DISTINCTCOUNT('SALES_CLEAN'[CUSTOMER_ID])
+		formatString: #,0
+		lineageTag: f1425b4f-7941-4341-b858-fb1de5019b7d
+
+	measure 'Total Quantity' = SUM('SALES_CLEAN'[QUANTITY])
+		formatString: #,0
+		lineageTag: dedad68f-3450-438b-b7f9-0e63d4d1c6ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit Margin' = DIVIDE([Total Profit], [Total Sales], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e498f065-ac5c-4eb7-9fdb-c4de908f7397
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Order Value' = DIVIDE([Total Sales], [Total Orders], 0)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e0c318f5-52ee-4529-a25a-4322e46248d7
+
+	column ROW_ID
+		dataType: double
+		lineageTag: ebddb458-ac30-49bd-b34e-be5ba1faba83
+		summarizeBy: count
+		sourceColumn: ROW_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ORDER_ID
+		dataType: string
+		lineageTag: a994a1b8-5985-4729-8c20-d6770f45dc0b
+		summarizeBy: none
+		sourceColumn: ORDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDER_DATE
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3ac65a2e-fabe-4d37-9664-9767a74f0145
+		summarizeBy: none
+		sourceColumn: ORDER_DATE
+
+		variation Variation
+			isDefault
+			relationship: 7654dd6a-c5c6-4562-a14b-3b3aea15550c
+			defaultHierarchy: LocalDateTable_62bf9372-f510-4cd3-ac4a-25f401d36ab5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_DATE
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2faedaf0-4db0-4f54-bf60-a5c6ed8408f3
+		summarizeBy: none
+		sourceColumn: SHIP_DATE
+
+		variation Variation
+			isDefault
+			relationship: 056d6218-7600-428f-8969-19d17185fa74
+			defaultHierarchy: LocalDateTable_7e1ac547-6150-401b-9123-7c5775933b87.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_MODE
+		dataType: string
+		lineageTag: 869718e8-2953-4a07-a5f0-859a46ab40a6
+		summarizeBy: none
+		sourceColumn: SHIP_MODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_ID
+		dataType: string
+		lineageTag: 176420b4-0620-450b-92dc-b50a556fb951
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: b98ef41d-97f5-487b-a70b-051897114f26
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENT
+		dataType: string
+		lineageTag: 3797f630-2e43-4380-b6e6-0035760b30e0
+		summarizeBy: none
+		sourceColumn: SEGMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column COUNTRY
+		dataType: string
+		lineageTag: c0fec579-86d2-49ed-ae82-7e04650735ae
+		summarizeBy: none
+		sourceColumn: COUNTRY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CITY
+		dataType: string
+		lineageTag: 19e95760-9128-442d-81eb-223e3ecef9e7
+		summarizeBy: none
+		sourceColumn: CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATE
+		dataType: string
+		lineageTag: 09635567-a32a-4396-ad01-62a0a370b6a4
+		summarizeBy: none
+		sourceColumn: STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column POSTAL_CODE
+		dataType: string
+		lineageTag: 9646aa8e-e937-4a5a-af05-eb3280dd7302
+		summarizeBy: none
+		sourceColumn: POSTAL_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGION
+		dataType: string
+		lineageTag: a4637a1b-bf40-4cf8-8a4e-6b64d11f8e03
+		summarizeBy: none
+		sourceColumn: REGION
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_ID
+		dataType: string
+		lineageTag: e0b28e00-ac08-41dc-824c-122edeef8766
+		summarizeBy: none
+		sourceColumn: PRODUCT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORY
+		dataType: string
+		lineageTag: b1658723-3ee3-429a-b5fe-7307f9294ed8
+		summarizeBy: none
+		sourceColumn: CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUB_CATEGORY
+		dataType: string
+		lineageTag: 3d411e93-10a8-4bec-b848-c3266e32a15b
+		summarizeBy: none
+		sourceColumn: SUB_CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_NAME
+		dataType: string
+		lineageTag: ad20d2a9-8dd6-4af6-9971-85d7ad5382c7
+		summarizeBy: none
+		sourceColumn: PRODUCT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cfd0af6d-5119-4893-be2a-e5dde22bde8a
+		summarizeBy: sum
+		sourceColumn: SALES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUANTITY
+		dataType: double
+		formatString: #,0
+		lineageTag: 4050294e-2bbb-415d-9666-8eded4d60625
+		summarizeBy: sum
+		sourceColumn: QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DISCOUNT
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 557ea27a-2b4d-42b3-ad89-fa89aadbe2a4
+		summarizeBy: sum
+		sourceColumn: DISCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PROFIT
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 64e8d06b-3654-460a-940d-889ef9fd4b47
+		summarizeBy: sum
+		sourceColumn: PROFIT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Order Year' = YEAR('SALES_CLEAN'[ORDER_DATE])
+		dataType: int64
+		formatString: 0
+		lineageTag: 4faa4b2a-c815-4d47-948f-35b60352151f
+		summarizeBy: none
+
+	column 'Order Month' = DATE(YEAR('SALES_CLEAN'[ORDER_DATE]), MONTH('SALES_CLEAN'[ORDER_DATE]), 1)
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: d61b67ab-8757-422d-83b6-40a5cbf51c12
+		summarizeBy: none
+
+	column 'Discount Band Sort' = SWITCH(TRUE(), ISBLANK('SALES_CLEAN'[DISCOUNT]), 0, 'SALES_CLEAN'[DISCOUNT] = 0, 1, 'SALES_CLEAN'[DISCOUNT] <= 0.20, 2, 'SALES_CLEAN'[DISCOUNT] <= 0.40, 3, 4)
+		dataType: int64
+		isHidden
+		lineageTag: 1e618658-eade-4aad-84c1-649596daa5b6
+		summarizeBy: none
+
+	column 'Discount Band' = SWITCH(TRUE(), ISBLANK('SALES_CLEAN'[DISCOUNT]), "0. Unknown", 'SALES_CLEAN'[DISCOUNT] = 0, "1. No Discount (0%)", 'SALES_CLEAN'[DISCOUNT] <= 0.20, "2. Low (>0% - 20%]", 'SALES_CLEAN'[DISCOUNT] <= 0.40, "3. Medium (>20% - 40%]", "4. High (>40%)")
+		dataType: string
+		lineageTag: a066b835-af72-43e2-b83e-16ce002091f7
+		summarizeBy: none
+		sortByColumn: 'Discount Band Sort'
+
+	partition SALES_CLEAN = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database("172.16.38.223:1521/FREEPDB1", [HierarchicalNavigation=true]),
+				    SALES_APP = Source{[Schema="SALES_APP"]}[Data],
+				    SALES_CLEAN1 = SALES_APP{[Name="SALES_CLEAN"]}[Data]
+				in
+				    SALES_CLEAN1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
