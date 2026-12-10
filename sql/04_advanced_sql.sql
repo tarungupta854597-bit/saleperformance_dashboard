@@ -13,8 +13,8 @@
 --   )
 --
 -- How to execute from PowerShell (prompts securely for password):
---   $env:TNS_ADMIN = 'C:\SalesPerfprmanceDashboard\sql'
---   sqlplus SALES_APP@SALES_PDB @C:\SalesPerfprmanceDashboard\sql\04_advanced_sql.sql
+--   $env:TNS_ADMIN = "$PWD\sql"
+--   sqlplus SALES_APP@SALES_PDB @sql\04_advanced_sql.sql
 -- =========================================================================
 
 SET PAGESIZE 200

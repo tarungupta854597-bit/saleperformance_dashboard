@@ -1,6 +1,6 @@
 -- Post-import validation queries for SALES_CLEAN
 -- Run with:
---   sqlplus SALES_APP@172.16.38.223:1521/FREEPDB1 @C:\SalesPerfprmanceDashboard\sql\02_validate_sales_clean.sql
+--   sqlplus SALES_APP@SALES_PDB @sql/02_validate_sales_clean.sql
 
 SET PAGESIZE 100 LINESIZE 200 FEEDBACK ON
 ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY-MM-DD';

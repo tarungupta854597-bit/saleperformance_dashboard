@@ -10,12 +10,12 @@ This step-by-step guide prepares the interactive **Sales Performance Dashboard**
 - **Power BI Desktop:** Installed (`Microsoft.MicrosoftPowerBIDesktop` `2.160.1151.0`, `x64`, Microsoft Store app).
 - **Oracle Managed Provider:** `Oracle.ManagedDataAccess.dll` is bundled inside Power BI Desktop's `ADO.NET Providers` directory.
 - **Oracle ODBC Driver:** `Oracle in OraDB23Home1` is installed on Windows.
-- **Oracle Database & Table:** `SALES_APP.SALES_CLEAN` (`9,994` rows) is live and validated in `FREEPDB1` listening on `172.16.38.223:1521` (and aliased as `SALES_PDB` in [tnsnames.ora](file:///C:/SalesPerfprmanceDashboard/sql/tnsnames.ora)).
+- **Oracle Database & Table:** `SALES_APP.SALES_CLEAN` (`9,994` rows) is loaded in `FREEPDB1`. Configure a local `SALES_PDB` alias in `sql/tnsnames.ora` using `sql/tnsnames.ora.example`.
 
 ### Prerequisites Still to Check Interactively
-1. **Test Oracle Connection inside Power BI Desktop:** Verify that **Get Data -> Database -> Oracle database** connects cleanly to `172.16.38.223:1521/FREEPDB1` as `SALES_APP` in **Import** mode.
-   - *(Fallback if the native Oracle connector reports a client/ODP error: use **Get Data -> Other -> ODBC** with the verified `Oracle in OraDB23Home1` driver or point Power BI to the `SALES_PDB` TNS alias with `TNS_ADMIN=C:\SalesPerfprmanceDashboard\sql`.)*
-2. **Wi-Fi IPv4 Note:** The listener currently binds to `172.16.38.223` (your current Wi-Fi IPv4 address). If your laptop switches Wi-Fi networks and receives a new DHCP IP before refreshing Power BI, update the connection/listener IP or connect when on the same network. Once loaded in **Import** mode, visuals and slicers work offline inside `.pbix`.
+1. **Test Oracle Connection inside Power BI Desktop:** Verify that **Get Data -> Database -> Oracle database** connects to `YOUR_ORACLE_HOST:1521/FREEPDB1` as `SALES_APP` in **Import** mode.
+   - *(If the native Oracle connector reports a client/ODP error, use **Get Data -> Other -> ODBC** or point Power BI to the `SALES_PDB` TNS alias with `TNS_ADMIN` set to the repository's `sql` folder.)*
+2. **Network note:** Use your own reachable Oracle host. Once loaded in **Import** mode, visuals and slicers work offline inside `.pbix`.
 
 ---
 
@@ -23,7 +23,7 @@ This step-by-step guide prepares the interactive **Sales Performance Dashboard**
 
 1. Open **Power BI Desktop**.
 2. Click **Home -> Get Data -> More... -> Database -> Oracle database -> Connect**.
-3. Enter **Server:** `172.16.38.223:1521/FREEPDB1`
+3. Enter **Server:** `YOUR_ORACLE_HOST:1521/FREEPDB1`
 4. Choose **Data Connectivity mode:** **Import** (recommended for a `9,994`-row college dataset — fast visuals, full DAX support, works offline after refresh).
 5. Expand **Advanced options** if needed (leave SQL statement blank to load `SALES_CLEAN` directly). Click **OK**.
 6. Under **Database** authentication:
@@ -150,7 +150,7 @@ Order Year = YEAR(SALES_CLEAN[ORDER_DATE])
 
 ## 6. Validating Power BI KPIs Against Oracle Output
 
-With **no slicers selected**, verify every card and visual in Power BI matches [03_business_analysis_results.txt](file:///C:/SalesPerfprmanceDashboard/sql/03_business_analysis_results.txt):
+With **no slicers selected**, verify every card and visual in Power BI matches [03_business_analysis_results.txt](../sql/03_business_analysis_results.txt):
 
 | Check | Expected Value (from Oracle) |
 |---|---|
@@ -169,4 +169,4 @@ If any card differs, check:
 1. Whether a page/visual filter or slicer is active.
 2. Whether `ORDER_ID` used `DISTINCTCOUNT` (not `COUNT` = `9,994`).
 3. Whether negative `PROFIT` rows (`1,871` rows) were accidentally filtered out in Power Query.
-4. Save the finished report under `C:\SalesPerfprmanceDashboard\powerbi\SalesPerformanceDashboard.pbix`.
+4. Save the finished report under `powerbi/SalesPerformanceDashboard.pbix`.

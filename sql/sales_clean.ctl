@@ -1,13 +1,13 @@
--- SQL*Loader control file for C:\SalesPerfprmanceDashboard\data\processed\sales_clean.csv
+-- SQL*Loader control file for data/processed/sales_clean.csv (run from repository root)
 -- Run interactively as SALES_APP (prompts for password; no credentials stored):
---   sqlldr userid=SALES_APP@172.16.38.223:1521/FREEPDB1 control=C:\SalesPerfprmanceDashboard\sql\sales_clean.ctl log=C:\SalesPerfprmanceDashboard\sql\sales_clean_load.log bad=C:\SalesPerfprmanceDashboard\sql\sales_clean_load.bad discard=C:\SalesPerfprmanceDashboard\sql\sales_clean_load.dsc
+--   sqlldr userid=SALES_APP@SALES_PDB control=sql\sales_clean.ctl
 
 OPTIONS (SKIP=1, ERRORS=0)
 LOAD DATA
 CHARACTERSET AL32UTF8
-INFILE 'C:\SalesPerfprmanceDashboard\data\processed\sales_clean.csv' "STR X'0D0A'"
-BADFILE 'C:\SalesPerfprmanceDashboard\sql\sales_clean_load.bad'
-DISCARDFILE 'C:\SalesPerfprmanceDashboard\sql\sales_clean_load.dsc'
+INFILE 'data\processed\sales_clean.csv' "STR X'0D0A'"
+BADFILE 'sql\sales_clean_load.bad'
+DISCARDFILE 'sql\sales_clean_load.dsc'
 APPEND
 INTO TABLE sales_clean
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'

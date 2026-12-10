@@ -259,7 +259,7 @@ table SALES_CLEAN
 		mode: import
 		source =
 				let
-				    Source = Oracle.Database("172.16.38.223:1521/FREEPDB1", [HierarchicalNavigation=true]),
+				    Source = Oracle.Database("YOUR_ORACLE_HOST:1521/FREEPDB1", [HierarchicalNavigation=true]),
 				    SALES_APP = Source{[Schema="SALES_APP"]}[Data],
 				    SALES_CLEAN1 = SALES_APP{[Name="SALES_CLEAN"]}[Data]
 				in

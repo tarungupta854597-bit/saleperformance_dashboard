@@ -1,6 +1,7 @@
 -- Create SALES_CLEAN table in FREEPDB1 as SALES_APP
 -- Run with:
---   sqlplus SALES_APP@172.16.38.223:1521/FREEPDB1 @C:\SalesPerfprmanceDashboard\sql\01_create_sales_clean.sql
+--   Configure sql/tnsnames.ora locally, then run:
+--   sqlplus SALES_APP@SALES_PDB @sql/01_create_sales_clean.sql
 
 WHENEVER SQLERROR EXIT SQL.SQLCODE
 

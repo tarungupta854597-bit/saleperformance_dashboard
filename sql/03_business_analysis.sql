@@ -2,10 +2,10 @@
 -- Target schema: SALES_APP.SALES_CLEAN in FREEPDB1
 --
 -- How to run from PowerShell (reusing project-local TNS_ADMIN, prompts securely for password):
---   $env:TNS_ADMIN = 'C:\SalesPerfprmanceDashboard\sql'
---   sqlplus SALES_APP@SALES_PDB @C:\SalesPerfprmanceDashboard\sql\03_business_analysis.sql
+--   $env:TNS_ADMIN = "$PWD\sql"
+--   sqlplus SALES_APP@SALES_PDB @sql\03_business_analysis.sql
 --
--- Note: Output is automatically saved to C:\SalesPerfprmanceDashboard\sql\03_business_analysis_results.txt
+-- Note: Output is automatically saved to sql/03_business_analysis_results.txt
 
 SET PAGESIZE 200
 SET LINESIZE 220
@@ -13,7 +13,7 @@ SET TRIMSPOOL ON
 SET FEEDBACK ON
 ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY-MM-DD';
 
-SPOOL C:\SalesPerfprmanceDashboard\sql\03_business_analysis_results.txt
+SPOOL sql/03_business_analysis_results.txt
 
 COLUMN category         FORMAT A18
 COLUMN sub_category     FORMAT A16
