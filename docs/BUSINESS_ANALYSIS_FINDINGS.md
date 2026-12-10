@@ -1,7 +1,7 @@
 # Business Analysis Findings & SQL Quality Review
 
-**Primary Source:** Oracle AI Database 26ai Free execution output ([03_business_analysis_results.txt](file:///C:/SalesPerfprmanceDashboard/sql/03_business_analysis_results.txt), generated from `SALES_APP.SALES_CLEAN` in `FREEPDB1`)
-**Cross-Check Source:** [sales_clean.csv](file:///C:/SalesPerfprmanceDashboard/data/processed/sales_clean.csv) (`9,994` data rows)
+**Primary Source:** Oracle AI Database 26ai Free execution output ([03_business_analysis_results.txt](../sql/03_business_analysis_results.txt), generated from `SALES_APP.SALES_CLEAN` in `FREEPDB1`)
+**Cross-Check Source:** [sales_clean.csv](../data/processed/sales_clean.csv) (`9,994` data rows)
 
 ---
 
@@ -115,7 +115,7 @@ All `17` subcategories from Oracle output (ordered by `total_profit DESC`):
 ## 3. Discrepancy Investigation: 306 (Earlier CSV Summary) vs. 304 (Oracle 9B)
 
 ### Verified Root Cause: IEEE-754 Binary Floating-Point Rounding vs. Exact Decimal Arithmetic
-An exact row-by-row comparison between [03_business_analysis_results.txt](file:///C:/SalesPerfprmanceDashboard/sql/03_business_analysis_results.txt) (`304 rows selected`) and [sales_clean.csv](file:///C:/SalesPerfprmanceDashboard/data/processed/sales_clean.csv) revealed **exactly two products** included in the earlier Pandas `float64` summary (`306`) and excluded by Oracle (`304`):
+An exact row-by-row comparison between [03_business_analysis_results.txt](../sql/03_business_analysis_results.txt) (`304 rows selected`) and [sales_clean.csv](../data/processed/sales_clean.csv) revealed **exactly two products** included in the earlier Pandas `float64` summary (`306`) and excluded by Oracle (`304`):
 
 1. **`FUR-CH-10004289` (`Global Super Steno Chair`, 7 rows):**
    - Individual CSV `Profit` values: `-87.3418`, `81.583`, `-23.0352`, `-5.7588`, `32.6332`, `-11.5176`, `13.4372`
@@ -133,7 +133,7 @@ An exact row-by-row comparison between [03_business_analysis_results.txt](file:/
 
 ## 4. Product ID / Product Name Identity Investigation
 
-Cross-checking `PRODUCT_ID` and `PRODUCT_NAME` across all `9,994` rows in [sales_clean.csv](file:///C:/SalesPerfprmanceDashboard/data/processed/sales_clean.csv):
+Cross-checking `PRODUCT_ID` and `PRODUCT_NAME` across all `9,994` rows in [sales_clean.csv](../data/processed/sales_clean.csv):
 - Unique `PRODUCT_ID`s: **`1,862`**
 - Unique `PRODUCT_NAME`s: **`1,850`**
 - Unique `(PRODUCT_ID, PRODUCT_NAME)` pairs: **`1,894`**
@@ -145,13 +145,13 @@ Cross-checking `PRODUCT_ID` and `PRODUCT_NAME` across all `9,994` rows in [sales
 
 ---
 
-## 5. SQL Quality Review ([03_business_analysis.sql](file:///C:/SalesPerfprmanceDashboard/sql/03_business_analysis.sql))
+## 5. SQL Quality Review ([03_business_analysis.sql](../sql/03_business_analysis.sql))
 
 Reviewed without modifying the script or `SALES_CLEAN`:
 
 | Check | Result | Notes |
 |---|---|---|
-| Referenced columns exist in `SALES_CLEAN` | **Pass** | All 14 referenced columns match [01_create_sales_clean.sql](file:///C:/SalesPerfprmanceDashboard/sql/01_create_sales_clean.sql); all 10 queries executed with zero Oracle errors. |
+| Referenced columns exist in `SALES_CLEAN` | **Pass** | All 14 referenced columns match [01_create_sales_clean.sql](../sql/01_create_sales_clean.sql); all 10 queries executed with zero Oracle errors. |
 | Aggregations & distinct order counts | **Pass** | Uses `COUNT(DISTINCT order_id)` and `COUNT(DISTINCT customer_id)` appropriately across all queries. |
 | Monthly grouping | **Pass** | Uses `TRUNC(order_date, 'MM')` with `WHERE order_date IS NOT NULL`, yielding exact `48` chronological months. |
 | Profit margin & zero-division safety | **Pass** | All margin and AOV ratios use `NULLIF(..., 0)` and `NVL(..., 0)`. |

@@ -1,0 +1,6 @@
+# Copy this file to tnsnames.ora and replace YOUR_ORACLE_HOST locally.
+SALES_PDB =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = YOUR_ORACLE_HOST)(PORT = 1521))
+    (CONNECT_DATA = (SERVICE_NAME = FREEPDB1))
+  )

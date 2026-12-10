@@ -1,6 +1,6 @@
 # SQL Business Analysis Guide (Simple Hinglish)
 
-Ye guide [03_business_analysis.sql](file:///C:/SalesPerfprmanceDashboard/sql/03_business_analysis.sql) ki **saari 10 queries (1–8, 9A, 9B)** ko step-by-step simple Hinglish (Roman script) mein samjhati hai. Har SQL keyword aur technical term English mein rakha gaya hai taaki college viva aur real-world SQL dono ke liye clear rahe.
+Ye guide [03_business_analysis.sql](../sql/03_business_analysis.sql) ki **saari 10 queries (1–8, 9A, 9B)** ko step-by-step simple Hinglish (Roman script) mein samjhati hai. Har SQL keyword aur technical term English mein rakha gaya hai taaki college viva aur real-world SQL dono ke liye clear rahe.
 
 ---
 
@@ -97,7 +97,7 @@ Maan lo `sales_clean` mein sirf 3 rows hain:
 Result: `total_line_items = 3`, `distinct_orders = 2`, `distinct_customers = 2`, `total_sales = 300`, `total_profit = 60`, `total_quantity = 6`, `profit_margin_pct = (60/300)*100 = 20.00`, `avg_order_value = 300/2 = 150.00`, `negative_profit_rows = 1`.
 
 #### 7. Result Interpretation (Actual Oracle Output)
-Oracle output from [03_business_analysis_results.txt](file:///C:/SalesPerfprmanceDashboard/sql/03_business_analysis_results.txt):
+Oracle output from [03_business_analysis_results.txt](../sql/03_business_analysis_results.txt):
 - `TOTAL_LINE_ITEMS = 9,994`
 - `DISTINCT_ORDERS = 5,009`
 - `DISTINCT_CUSTOMERS = 793`
